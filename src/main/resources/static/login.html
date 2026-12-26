@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Krikbuzz Live</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<header>
+    <a href="/" class="logo">
+        🏏 Krik<span>buzz</span>
+    </a>
+
+    <a href="/" class="back-link">Live Scores</a>
+</header>
+
+<main class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-icon">🏏</div>
+
+        <h1>Welcome back</h1>
+
+        <p class="subtitle">
+            Every ball. Every moment.
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   required>
+
+            <label for="password">Password</label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="button"
+                        class="toggle-password"
+                        onclick="togglePassword(this)">
+                    Show
+                </button>
+
+            </div>
+
+            <p id="message" role="status"></p>
+
+            <button type="submit" class="auth-btn">
+                Sign In →
+            </button>
+
+        </form>
+
+        <p class="switch-page">
+            Don't have an account?
+            <a href="signup.html">Create Account</a>
+        </p>
+
+    </div>
+
+</main>
+
+<footer>© 2026 Krikbuzz Live</footer>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

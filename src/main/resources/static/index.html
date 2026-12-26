@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Krikbuzz Live</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h1>🏏 Krik<span>buzz</span></h1>
+
+        <div id="status" class="status">
+            Connecting...
+        </div>
+    </nav>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <p class="subtitle">CRICKET MATCH CENTRE</p>
+        <h1>Live Cricket Score</h1>
+        <p>Every ball. Every moment.</p>
+    </div>
+
+    <section class="scoreboard">
+
+        <div class="match-header">
+            <span>T20 • Demo Match</span>
+            <span class="live-badge">● LIVE</span>
+        </div>
+
+        <div class="teams">
+
+            <div class="team">
+                <div class="flag">🇮🇳</div>
+                <h2 id="team1">India</h2>
+                <h1 id="score">0/0</h1>
+                <p id="overs">0.0 Overs</p>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+                <div class="flag">🇦🇺</div>
+                <h2 id="team2">Australia</h2>
+                <p>Demo Match</p>
+            </div>
+
+        </div>
+
+        <div class="run-rate">
+            <span>Current Run Rate</span>
+            <strong id="runRate">0.00</strong>
+        </div>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Runs</p>
+            <h2 id="runs">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Wickets</p>
+            <h2 id="wickets">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Legal Balls</p>
+            <h2 id="balls">0</h2>
+        </div>
+
+    </section>
+
+    <section class="panel">
+        <h2>Recent Deliveries</h2>
+        <div id="recentBalls" class="recent-balls">
+            Waiting for deliveries...
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <h2>Live Commentary</h2>
+            <span class="live-badge">● LIVE</span>
+        </div>
+
+        <div id="feed">
+            Waiting for live updates...
+        </div>
+    </section>
+
+    <div class="auth-actions" id="authActions">
+
+        <a href="login.html" class="login-btn">
+            Login
+        </a>
+
+        <a href="signup.html" class="signup-btn">
+            Sign Up
+        </a>
+
+    </div>
+
+    <!-- Prediction Section -->
+
+    <section class="prediction-panel">
+
+        <h2>🎯 Predict the Next Over</h2>
+
+        <p id="predictionOver">
+            Loading next over...
+        </p>
+
+        <p class="prediction-description">
+            How many runs will be scored in the next available over?
+        </p>
+
+        <div class="prediction-options">
+
+            <button class="prediction-btn"
+                    onclick="submitPrediction('0-5')" disabled>
+                <strong>0-5</strong>
+                <span>Runs</span>
+            </button>
+
+            <button class="prediction-btn"
+                    onclick="submitPrediction('6-10')" disabled>
+                <strong>6-10</strong>
+                <span>Runs</span>
+            </button>
+
+            <button class="prediction-btn"
+                    onclick="submitPrediction('11+')" disabled>
+                <strong>11+</strong>
+                <span>Runs</span>
+            </button>
+
+        </div>
+
+        <p id="predictionMessage" role="status"></p>
+
+        <div class="prediction-rules">
+            Correct: +10 points | Adjacent: +3 points
+        </div>
+
+    </section>
+
+
+    <!-- Leaderboard Section -->
+
+    <section class="leaderboard-panel">
+
+        <h2>🏆 Live Leaderboard</h2>
+
+        <p>Top cricket predictors</p>
+
+        <div class="leaderboard-wrapper">
+
+            <table class="leaderboard-table">
+
+                <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Points</th>
+                </tr>
+                </thead>
+
+                <tbody id="leaderboardBody">
+                <tr>
+                    <td colspan="3">Loading leaderboard...</td>
+                </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Live Fan Chat Section -->
+
+    <section class="chat-panel">
+
+        <div class="chat-header">
+
+            <h2>💬 Live Fan Chat</h2>
+
+            <span class="chat-live">● LIVE</span>
+
+        </div>
+
+        <p class="chat-description">
+            Connect with cricket fans around the world.
+        </p>
+
+        <div id="chatMessages"
+             class="chat-messages"
+             role="log"
+             aria-label="Live fan messages">
+
+            <p class="chat-empty">
+                Loading messages...
+            </p>
+
+        </div>
+
+        <form id="chatForm" class="chat-form">
+
+            <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Write a message..."
+                    aria-label="Chat message"
+                    maxlength="500"
+                    autocomplete="off"
+                    required
+            >
+
+            <button type="submit" id="chatSendBtn">
+                Send ➤
+            </button>
+
+        </form>
+
+        <p id="chatStatus" role="status"></p>
+
+        <p class="chat-rules">
+            Be respectful. Maximum 5 messages per 10 seconds.
+        </p>
+
+    </section>
+
+    <!-- Ask the Match -->
+    <section class="ask-panel">
+
+        <h2>🤖 Ask the Match</h2>
+
+        <p class="ask-description">
+            Ask questions about the live cricket match.
+        </p>
+
+        <div id="askMessages" class="ask-messages"
+             role="log" aria-live="polite">
+
+            <div class="ask-answer">
+                Hello! Ask me anything about the current match.
+            </div>
+
+        </div>
+
+        <div class="ask-suggestions">
+
+            <button type="button"
+                    onclick="quickAsk('What is the current score?')">
+                Current Score
+            </button>
+
+            <button type="button"
+                    onclick="quickAsk('What is the run rate?')">
+                Run Rate
+            </button>
+
+            <button type="button"
+                    onclick="quickAsk('How many wickets have fallen?')">
+                Wickets
+            </button>
+
+        </div>
+
+        <form id="askForm" class="ask-form">
+
+            <input type="text"
+                   id="askInput"
+                   placeholder="Ask about the match..."
+                   aria-label="Ask a match question"
+                   maxlength="500"
+                   autocomplete="off"
+                   required>
+
+            <button type="submit" id="askBtn">
+                Ask ➤
+            </button>
+
+        </form>
+
+        <p id="askStatus" role="status"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 Krikbuzz Live | Cricket Match Centre
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
